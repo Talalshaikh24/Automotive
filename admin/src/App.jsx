@@ -1,4 +1,3 @@
-
 import { Suspense } from "react";
 import {
   BrowserRouter,
@@ -15,7 +14,7 @@ import Testimonials from "./pages/Testimonials";
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/admin">
       <Suspense
         fallback={
           <div className="page-loading" role="status">
