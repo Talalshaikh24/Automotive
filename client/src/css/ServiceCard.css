@@ -1,0 +1,138 @@
+
+/* ========================================
+   AUTOMOTIVE — COMPACT SERVICE CARD
+   Brand: Black • White • Silver • Red
+   ======================================== */
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: #1a1a1a;
+  border: 1px solid rgba(198, 40, 54, 0.22);
+  border-radius: 10px;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(198, 40, 54, 0.7);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+}
+
+/* Service Image */
+.service-card-image {
+  width: 100%;
+  height: 168px;
+  overflow: hidden;
+  background: #222222;
+}
+
+.service-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.service-card:hover .service-card-image img {
+  transform: scale(1.05);
+}
+
+/* Card Content */
+.service-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 19px;
+}
+
+.service-card-content h3 {
+  margin: 0 0 9px;
+  color: #f5f5f5;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.service-card-content p {
+  margin: 0 0 13px;
+  color: #a7a9ac;
+  font-size: 0.78rem;
+  line-height: 1.75;
+}
+
+/* Service Price */
+.service-card-content .service-card-price {
+  color: #f5f5f5;
+  font-weight: 700;
+}
+
+/* Enquiry Link */
+.service-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 7px;
+  color: #e53945;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    gap 0.25s ease,
+    color 0.25s ease;
+}
+
+.service-card-link:hover {
+  gap: 11px;
+  color: #ff5a64;
+}
+
+.service-card-link svg {
+  font-size: 0.7rem;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .service-card-image {
+    height: 155px;
+  }
+
+  .service-card-content {
+    padding: 16px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .service-card-image {
+    height: 175px;
+  }
+
+  .service-card-content {
+    padding: 17px;
+  }
+
+  .service-card-content h3 {
+    font-size: 0.92rem;
+  }
+
+  .service-card-content p {
+    font-size: 0.8rem;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-card-image img,
+  .service-card-link {
+    transition: none;
+  }
+}

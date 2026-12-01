@@ -1,0 +1,319 @@
+
+/* ========================================
+   AUTOMOTIVE — COMPACT ABOUT PAGE
+   Official Black, White & Red Branding
+   ======================================== */
+
+.about-page {
+  overflow: hidden;
+  background: #111111;
+  color: #f5f5f5;
+}
+
+.about-page h1,
+.about-page h2,
+.about-page h3 {
+  margin-top: 0;
+}
+
+/* About Hero */
+.about-hero {
+  padding: 70px 6%;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(198, 40, 54, 0.13),
+      transparent 65%
+    ),
+    #111111;
+}
+
+.about-eyebrow {
+  margin-bottom: 14px;
+  color: #c62836;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  line-height: 1.7;
+}
+
+.about-hero h1 {
+  max-width: 850px;
+  margin: 0 auto 18px;
+  color: #f5f5f5;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.about-hero h1 span {
+  display: block;
+  color: #c62836;
+}
+
+.about-hero > p:last-child {
+  max-width: 680px;
+  margin: 0 auto;
+  color: #a7a9ac;
+  font-size: 0.88rem;
+  line-height: 1.85;
+}
+
+/* Main About Content */
+.about-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  align-items: center;
+  gap: 50px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 68px 6%;
+}
+
+.about-content-text {
+  min-width: 0;
+}
+
+.about-content-text h2 {
+  margin-bottom: 17px;
+  color: #f5f5f5;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  line-height: 1.25;
+}
+
+.about-content-text h2 span {
+  color: #c62836;
+}
+
+.about-content-text > p:not(.about-eyebrow) {
+  margin-bottom: 14px;
+  color: #a7a9ac;
+  font-size: 0.84rem;
+  line-height: 1.85;
+}
+
+/* Buttons */
+.about-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 11px;
+  padding: 11px 18px;
+  border: 1px solid #c62836;
+  border-radius: 6px;
+  background: #c62836;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.about-btn:hover {
+  background: transparent;
+  color: #e53945;
+  transform: translateY(-2px);
+}
+
+/* Highlight Card */
+.about-highlight {
+  min-width: 0;
+  padding: 27px;
+  border: 1px solid rgba(198, 40, 54, 0.22);
+  border-radius: 12px;
+  background: linear-gradient(
+    145deg,
+    rgba(198, 40, 54, 0.12),
+    rgba(26, 26, 26, 0.97)
+  );
+}
+
+.about-highlight-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 19px;
+  border-radius: 9px;
+  background: rgba(198, 40, 54, 0.13);
+  color: #e53945;
+  font-size: 1.4rem;
+}
+
+.about-highlight h3 {
+  margin-bottom: 8px;
+  color: #f5f5f5;
+  font-size: 0.95rem;
+}
+
+.about-highlight p {
+  margin-bottom: 0;
+  color: #a7a9ac;
+  font-size: 0.8rem;
+  line-height: 1.8;
+}
+
+.about-highlight-divider {
+  height: 1px;
+  margin: 20px 0;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Our Approach */
+.about-approach {
+  padding: 65px 6%;
+  background: #191919;
+  text-align: center;
+}
+
+.about-approach > h2 {
+  margin-bottom: 35px;
+  color: #f5f5f5;
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  line-height: 1.25;
+}
+
+.about-approach-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 19px;
+  max-width: 1400px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.about-approach-card {
+  padding: 24px;
+  border: 1px solid rgba(198, 40, 54, 0.16);
+  border-radius: 9px;
+  background: #111111;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.about-approach-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(198, 40, 54, 0.6);
+}
+
+.about-approach-card > span {
+  display: inline-block;
+  margin-bottom: 17px;
+  color: #c62836;
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.about-approach-card h3 {
+  margin-bottom: 9px;
+  color: #f5f5f5;
+  font-size: 0.98rem;
+}
+
+.about-approach-card p {
+  margin-bottom: 0;
+  color: #a7a9ac;
+  font-size: 0.8rem;
+  line-height: 1.8;
+}
+
+/* Garage Location */
+.about-location {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 65px 6%;
+}
+
+.about-location > div {
+  max-width: 750px;
+}
+
+.about-location h2 {
+  margin-bottom: 12px;
+  color: #f5f5f5;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  line-height: 1.25;
+}
+
+.about-location p:not(.about-eyebrow) {
+  color: #a7a9ac;
+  font-size: 0.84rem;
+  line-height: 1.8;
+}
+
+.about-location .about-hours {
+  color: #c62836;
+  font-weight: 600;
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+  .about-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .about-approach-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .about-hero {
+    padding: 52px 5%;
+  }
+
+  .about-hero h1 {
+    font-size: clamp(2rem, 8vw, 2.6rem);
+  }
+
+  .about-content {
+    padding: 48px 5%;
+  }
+
+  .about-highlight {
+    padding: 22px;
+  }
+
+  .about-approach {
+    padding: 48px 5%;
+  }
+
+  .about-approach-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .about-approach-card {
+    padding: 21px;
+  }
+
+  .about-location {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 48px 5%;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .about-btn,
+  .about-approach-card {
+    transition: none;
+  }
+
+  .about-approach-card:hover {
+    transform: none;
+  }
+}

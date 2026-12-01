@@ -1,0 +1,408 @@
+
+/* =========================================
+   AUTOMOTIVE — HOME PAGE
+   Premium Black, White & Red Branding
+   ========================================= */
+
+.home-page {
+  width: 100%;
+  overflow: clip;
+  background: #111111;
+  color: #f5f5f5;
+}
+
+.home-page h1,
+.home-page h2,
+.home-page h3,
+.home-page p {
+  margin-top: 0;
+}
+
+/* Hero Section */
+.home-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
+  width: 100%;
+  max-width: 1440px;
+  min-height: 590px;
+  margin: 0 auto;
+  padding: 54px 6%;
+}
+
+.home-hero-content {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.home-eyebrow {
+  margin-bottom: 16px;
+  color: #c62836;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  line-height: 1.7;
+}
+
+.home-hero h1 {
+  margin-bottom: 20px;
+  color: #f5f5f5;
+  font-size: clamp(2.8rem, 4.2vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -1.9px;
+}
+
+.home-hero h1 span,
+.home-intro h2 span {
+  display: block;
+  color: #c62836;
+}
+
+.home-hero-description {
+  max-width: 530px;
+  margin-bottom: 26px;
+  color: #a7a9ac;
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+/* Hero Buttons */
+.home-hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 20px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.home-btn:hover {
+  transform: translateY(-2px);
+}
+
+.home-btn-primary {
+  background: #c62836;
+  color: #ffffff;
+}
+
+.home-btn-primary:hover {
+  background: #a51f2b;
+  color: #ffffff;
+}
+
+.home-btn-secondary {
+  border-color: rgba(198, 40, 54, 0.5);
+  background: transparent;
+  color: #f5f5f5;
+}
+
+.home-btn-secondary:hover {
+  border-color: #e53945;
+  background: rgba(198, 40, 54, 0.08);
+  color: #e53945;
+}
+
+.home-hero-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #a7a9ac;
+  font-size: 0.84rem;
+}
+
+.home-note-dot {
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c62836;
+  box-shadow: 0 0 12px rgba(198, 40, 54, 0.5);
+}
+
+/* 3D Car Area */
+.home-hero-visual {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: 400px;
+  overflow: hidden;
+}
+
+.home-hero-visual canvas,
+.car-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.car-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: transparent;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.car-canvas.is-ready {
+  opacity: 1;
+}
+
+/* Introduction */
+.home-intro {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 72px 6%;
+  text-align: center;
+}
+
+.home-intro h2 {
+  margin-bottom: 18px;
+  color: #f5f5f5;
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+
+.home-intro h2 span {
+  display: inline;
+}
+
+.home-intro > p:last-child {
+  max-width: 700px;
+  margin: 0 auto;
+  color: #a7a9ac;
+  font-size: 0.96rem;
+  line-height: 1.85;
+}
+
+/* Featured Services */
+.home-services {
+  padding: 68px 6%;
+  background: #191919;
+}
+
+.home-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto 32px;
+}
+
+.home-section-heading .home-eyebrow {
+  margin-bottom: 10px;
+}
+
+.home-section-heading h2 {
+  margin-bottom: 0;
+  color: #f5f5f5;
+  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+}
+
+.home-view-all {
+  flex-shrink: 0;
+  color: #c62836;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.home-view-all:hover {
+  color: #e53945;
+}
+
+.home-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Contact CTA */
+.home-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 76px 6%;
+}
+
+.home-cta > div {
+  max-width: 750px;
+}
+
+.home-cta .home-eyebrow {
+  margin-bottom: 12px;
+}
+
+.home-cta h2 {
+  margin-bottom: 14px;
+  color: #f5f5f5;
+  font-size: clamp(1.8rem, 2.8vw, 2.6rem);
+  line-height: 1.25;
+}
+
+.home-cta p:not(.home-eyebrow) {
+  margin-bottom: 0;
+  color: #a7a9ac;
+  line-height: 1.8;
+}
+
+/* Smaller Desktops and Tablets */
+@media (max-width: 1050px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: 20px;
+    min-height: 540px;
+    padding: 45px 5%;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(2.6rem, 4.5vw, 3.6rem);
+    letter-spacing: -1.5px;
+  }
+
+  .home-hero-visual {
+    height: 350px;
+  }
+
+  .home-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile and Narrow Tablets */
+@media (max-width: 760px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    min-height: auto;
+    padding: 48px 6% 30px;
+  }
+
+  .home-hero-content {
+    max-width: 650px;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(2.6rem, 8vw, 3.7rem);
+    letter-spacing: -1.5px;
+  }
+
+  .home-hero-description {
+    max-width: 560px;
+    font-size: 0.96rem;
+  }
+
+  .home-hero-visual {
+    height: clamp(260px, 55vw, 360px);
+  }
+
+  .home-intro {
+    padding: 58px 6%;
+  }
+
+  .home-services {
+    padding: 55px 6%;
+  }
+
+  .home-cta {
+    padding: 58px 6%;
+  }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+  .home-hero {
+    padding: 38px 5% 25px;
+  }
+
+  .home-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 1.4px;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(2.35rem, 10vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -1.2px;
+  }
+
+  .home-hero-description {
+    font-size: 0.92rem;
+    line-height: 1.8;
+  }
+
+  .home-hero-buttons {
+    gap: 10px;
+  }
+
+  .home-btn {
+    min-height: 46px;
+    padding: 11px 15px;
+    font-size: 0.84rem;
+  }
+
+  .home-hero-visual {
+    height: 270px;
+  }
+
+  .home-intro {
+    padding: 48px 5%;
+  }
+
+  .home-services {
+    padding: 48px 5%;
+  }
+
+  .home-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .home-services-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .home-cta {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 50px 5%;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .home-btn,
+  .car-canvas {
+    transition: none;
+  }
+}

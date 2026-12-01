@@ -1,0 +1,337 @@
+
+/* ========================================
+   AUTOMOTIVE — PREMIUM CONTACT PAGE
+   Brand: Black • White • Silver • Red
+   ======================================== */
+
+.contact-page {
+  overflow: hidden;
+  background: #111111;
+  color: #f5f5f5;
+}
+
+.contact-page h1,
+.contact-page h2 {
+  margin-top: 0;
+}
+
+/* Hero Section */
+.contact-hero {
+  padding: 68px 6%;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(198, 40, 54, 0.14),
+      transparent 65%
+    ),
+    #111111;
+}
+
+.contact-eyebrow {
+  margin-bottom: 13px;
+  color: #e53945;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  line-height: 1.7;
+}
+
+.contact-hero h1 {
+  margin-bottom: 16px;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.8px;
+}
+
+.contact-hero h1 span {
+  color: #e53945;
+}
+
+.contact-hero > p:last-child {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #a7a9ac;
+  font-size: 0.88rem;
+  line-height: 1.85;
+}
+
+/* ========================================
+   CONTACT INFORMATION LAYOUT
+   ======================================== */
+
+.contact-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 60px 6%;
+}
+
+.contact-info {
+  min-width: 0;
+}
+
+.contact-info > .contact-eyebrow {
+  margin-bottom: 8px;
+}
+
+.contact-info h2 {
+  margin-bottom: 12px;
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  line-height: 1.25;
+}
+
+.contact-description {
+  margin-bottom: 24px;
+  color: #a7a9ac;
+  font-size: 0.88rem;
+  line-height: 1.8;
+}
+
+/* Contact Detail Cards */
+.contact-info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  min-width: 0;
+  margin-bottom: 13px;
+  padding: 16px;
+  border: 1px solid rgba(198, 40, 54, 0.22);
+  border-radius: 9px;
+  background: #1a1a1a;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+a.contact-info-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(198, 40, 54, 0.7);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.contact-info-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(198, 40, 54, 0.15);
+  color: #e53945;
+  font-size: 0.9rem;
+}
+
+.contact-info-card > span:last-child {
+  min-width: 0;
+}
+
+.contact-info-card strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.82rem;
+}
+
+.contact-info-card small {
+  display: block;
+  color: #a7a9ac;
+  font-size: 0.76rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   WHATSAPP CARD
+   ======================================== */
+
+.contact-message-card {
+  min-width: 0;
+  padding: 30px;
+  border: 1px solid rgba(198, 40, 54, 0.3);
+  border-radius: 12px;
+  background: linear-gradient(
+    145deg,
+    rgba(198, 40, 54, 0.13),
+    #1a1a1a 75%
+  );
+}
+
+.contact-whatsapp-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 20px;
+  border-radius: 11px;
+  background: rgba(198, 40, 54, 0.15);
+  color: #e53945;
+  font-size: 1.6rem;
+}
+
+.contact-message-card .contact-eyebrow {
+  margin-bottom: 8px;
+}
+
+.contact-message-card h2 {
+  margin-bottom: 12px;
+  font-size: 1.6rem;
+  line-height: 1.3;
+}
+
+.contact-message-card > p:not(.contact-eyebrow) {
+  color: #a7a9ac;
+  font-size: 0.84rem;
+  line-height: 1.85;
+}
+
+.contact-whatsapp-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 12px 16px;
+  border: 1px solid #c62836;
+  border-radius: 6px;
+  background: #c62836;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.contact-whatsapp-btn:hover {
+  background: transparent;
+  border-color: #e53945;
+  color: #e53945;
+}
+
+.contact-response-note {
+  margin: 14px 0 0;
+  font-size: 0.72rem !important;
+}
+
+/* ========================================
+   LOCATION SECTION
+   ======================================== */
+
+.contact-location {
+  padding: 60px 6%;
+  border-top: 1px solid rgba(198, 40, 54, 0.2);
+  background: #191919;
+  text-align: center;
+}
+
+.contact-location .contact-eyebrow {
+  margin-bottom: 8px;
+}
+
+.contact-location h2 {
+  margin-bottom: 12px;
+  font-size: clamp(1.7rem, 2.7vw, 2.3rem);
+  line-height: 1.25;
+}
+
+.contact-location > p:not(.contact-eyebrow) {
+  max-width: 650px;
+  margin: 0 auto 22px;
+  color: #a7a9ac;
+  font-size: 0.86rem;
+  line-height: 1.85;
+}
+
+.contact-directions-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: 1px solid #c62836;
+  border-radius: 6px;
+  color: #e53945;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.contact-directions-btn:hover {
+  background: #c62836;
+  color: #ffffff;
+}
+
+/* ========================================
+   TABLET
+   ======================================== */
+
+@media (max-width: 850px) {
+  .contact-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .contact-message-card {
+    padding: 26px;
+  }
+}
+
+/* ========================================
+   MOBILE
+   ======================================== */
+
+@media (max-width: 600px) {
+  .contact-hero {
+    padding: 52px 5%;
+  }
+
+  .contact-hero h1 {
+    font-size: clamp(2rem, 8vw, 2.6rem);
+  }
+
+  .contact-section {
+    padding: 45px 5%;
+  }
+
+  .contact-info-card {
+    padding: 14px;
+    gap: 11px;
+  }
+
+  .contact-message-card {
+    padding: 22px;
+  }
+
+  .contact-location {
+    padding: 45px 5%;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-info-card,
+  .contact-whatsapp-btn,
+  .contact-directions-btn {
+    transition: none;
+  }
+
+  .contact-info-card:hover {
+    transform: none;
+  }
+}

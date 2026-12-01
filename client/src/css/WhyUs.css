@@ -1,0 +1,270 @@
+
+/* Why Choose Us Page */
+.whyus-page {
+  background: #111111;
+  color: #f5f5f5;
+  overflow: hidden;
+}
+
+.whyus-page h1,
+.whyus-page h2,
+.whyus-page h3 {
+  margin-top: 0;
+}
+
+/* Hero Section */
+.whyus-hero {
+  padding: 70px 6%;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(198, 40, 54, 0.17),
+      transparent 65%
+    ),
+    #111111;
+}
+
+.whyus-eyebrow {
+  margin-bottom: 11px;
+  color: #c62836;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  line-height: 1.6;
+}
+
+.whyus-hero h1 {
+  margin-bottom: 15px;
+  font-size: clamp(2.1rem, 4vw, 3.5rem);
+  line-height: 1.12;
+}
+
+.whyus-hero h1 span {
+  color: #e53945;
+}
+
+.whyus-hero > p:last-child {
+  max-width: 620px;
+  margin: 0 auto;
+  color: #a7a9ac;
+  font-size: 0.86rem;
+  line-height: 1.75;
+}
+
+/* Reasons Section */
+.whyus-reasons {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 60px 6%;
+}
+
+.whyus-heading {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.whyus-heading .whyus-eyebrow {
+  margin-bottom: 8px;
+}
+
+.whyus-heading h2 {
+  margin-bottom: 0;
+  font-size: clamp(1.65rem, 3vw, 2.4rem);
+  line-height: 1.25;
+}
+
+/* Reason Cards */
+.whyus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.whyus-card {
+  padding: 25px;
+  border: 1px solid rgba(198, 40, 54, 0.22);
+  border-radius: 10px;
+  background: #1a1a1a;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.whyus-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(198, 40, 54, 0.7);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.whyus-icon {
+  width: 42px;
+  height: 42px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgba(198, 40, 54, 0.15);
+  color: #e53945;
+  font-size: 1.1rem;
+}
+
+.whyus-card h3 {
+  margin-bottom: 9px;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.whyus-card p {
+  margin-bottom: 0;
+  color: #a7a9ac;
+  font-size: 0.82rem;
+  line-height: 1.75;
+}
+
+/* Working Hours CTA */
+.whyus-hours {
+  padding: 55px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  background: #191919;
+  border-top: 1px solid rgba(198, 40, 54, 0.25);
+}
+
+.whyus-hours > div:first-child {
+  max-width: 600px;
+}
+
+.whyus-hours .whyus-eyebrow {
+  margin-bottom: 8px;
+}
+
+.whyus-hours h2 {
+  margin-bottom: 11px;
+  font-size: clamp(1.6rem, 2.7vw, 2.2rem);
+  line-height: 1.3;
+}
+
+.whyus-hours p:not(.whyus-eyebrow) {
+  color: #a7a9ac;
+  font-size: 0.84rem;
+  line-height: 1.75;
+}
+
+.whyus-hours .whyus-hours-time {
+  color: #e53945;
+  font-weight: 700;
+}
+
+.whyus-actions {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 9px;
+}
+
+/* Buttons */
+.whyus-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 10px 18px;
+  border: 1px solid #c62836;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.whyus-btn:hover {
+  transform: translateY(-2px);
+}
+
+.whyus-btn-primary {
+  background: #c62836;
+  color: #ffffff;
+}
+
+.whyus-btn-primary:hover {
+  background: #a91f2c;
+  border-color: #a91f2c;
+  color: #ffffff;
+}
+
+.whyus-btn-secondary {
+  background: transparent;
+  color: #e53945;
+}
+
+.whyus-btn-secondary:hover {
+  background: #c62836;
+  color: #ffffff;
+}
+
+/* Tablet */
+@media (max-width: 950px) {
+  .whyus-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .whyus-hours {
+    padding: 45px 6%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .whyus-hero {
+    padding: 50px 5%;
+  }
+
+  .whyus-hero h1 {
+    font-size: clamp(1.9rem, 8vw, 2.5rem);
+  }
+
+  .whyus-reasons {
+    padding: 42px 5%;
+  }
+
+  .whyus-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .whyus-card {
+    padding: 21px;
+  }
+
+  .whyus-hours {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 40px 5%;
+    gap: 20px;
+  }
+
+  .whyus-actions {
+    width: 100%;
+  }
+
+  .whyus-btn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whyus-card,
+  .whyus-btn {
+    transition: none;
+  }
+}
