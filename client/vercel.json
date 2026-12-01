@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": "https://YOUR_ADMIN_VERCEL_URL/admin/index.html"
+    },
+    {
+      "source": "/admin/",
+      "destination": "https://YOUR_ADMIN_VERCEL_URL/admin/index.html"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "https://YOUR_ADMIN_VERCEL_URL/admin/:path*"
+    },
+    {
+      "source": "/((?!admin).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
