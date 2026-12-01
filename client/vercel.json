@@ -2,15 +2,15 @@
   "rewrites": [
     {
       "source": "/admin",
-      "destination": "https://YOUR_ADMIN_VERCEL_URL/admin/index.html"
+      "destination": "https://automotive-q1mh.vercel.app/admin/index.html"
     },
     {
       "source": "/admin/",
-      "destination": "https://YOUR_ADMIN_VERCEL_URL/admin/index.html"
+      "destination": "https://automotive-q1mh.vercel.app/admin/index.html"
     },
     {
       "source": "/admin/:path*",
-      "destination": "https://YOUR_ADMIN_VERCEL_URL/admin/:path*"
+      "destination": "https://automotive-q1mh.vercel.app/admin/:path*"
     },
     {
       "source": "/((?!admin).*)",
