@@ -1,4 +1,3 @@
-
 import "dotenv/config";
 
 import express from "express";
@@ -27,12 +26,24 @@ app.set("trust proxy", 1);
 // Environment configuration
 const isProduction = process.env.NODE_ENV === "production";
 
+const parseOrigins = (value) =>
+  (value || "")
+    .split(",")
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
+
 const allowedOrigins = [
-  process.env.CLIENT_URL ||
-    (isProduction ? null : "http://localhost:5173"),
-  process.env.ADMIN_URL ||
-    (isProduction ? null : "http://localhost:5174"),
-].filter(Boolean);
+  ...(process.env.CLIENT_URL
+    ? parseOrigins(process.env.CLIENT_URL)
+    : isProduction
+      ? []
+      : ["http://localhost:5173"]),
+  ...(process.env.ADMIN_URL
+    ? parseOrigins(process.env.ADMIN_URL)
+    : isProduction
+      ? []
+      : ["http://localhost:5174"]),
+];
 
 if (isProduction && (!process.env.CLIENT_URL || !process.env.ADMIN_URL)) {
   throw new Error(
