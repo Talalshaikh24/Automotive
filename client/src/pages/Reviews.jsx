@@ -14,7 +14,7 @@ import "../css/Reviews.css";
 import "../css/Testimonials.css";
 
 const API_ROOT = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api"
+  import.meta.env.VITE_API_URL || "https://automotive-api-ukza.onrender.com/api"
 ).replace(/\/+$/, "");
 
 const API_URL = /\/api$/i.test(API_ROOT)
