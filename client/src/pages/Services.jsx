@@ -3,7 +3,7 @@ import ServiceCard from "../components/ServiceCard";
 import "../css/Services.css";
 
 const rawApiUrl = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api"
+  import.meta.env.VITE_API_URL || "https://automotive-api-ukza.onrender.com/api"
 ).replace(/\/+$/, "");
 
 const API_URL = rawApiUrl.endsWith("/api") ? rawApiUrl : `${rawApiUrl}/api`;
