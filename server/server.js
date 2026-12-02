@@ -1,3 +1,4 @@
+
 import "dotenv/config";
 
 import express from "express";
@@ -20,54 +21,119 @@ const httpServer = createServer(app);
 app.disable("x-powered-by");
 app.use(helmet());
 
-// Configure only if your hosting uses one trusted reverse proxy.
+// Render reverse proxy
 app.set("trust proxy", 1);
 
-// Environment configuration
+// Environment
 const isProduction = process.env.NODE_ENV === "production";
+
+// Normalize and parse frontend URLs
+const normalizeOrigin = (value) => {
+  if (!value || typeof value !== "string") return null;
+
+  try {
+    const url = new URL(value.trim());
+
+    if (!["http:", "https:"].includes(url.protocol)) {
+      return null;
+    }
+
+    // An origin must not contain a path, query or fragment.
+    if (
+      url.pathname !== "/" ||
+      url.search ||
+      url.hash ||
+      url.username ||
+      url.password
+    ) {
+      return null;
+    }
+
+    return url.origin;
+  } catch {
+    return null;
+  }
+};
 
 const parseOrigins = (value) =>
   (value || "")
     .split(",")
-    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .map(normalizeOrigin)
     .filter(Boolean);
 
 const allowedOrigins = [
-  ...(process.env.CLIENT_URL
-    ? parseOrigins(process.env.CLIENT_URL)
-    : isProduction
+  ...new Set([
+    ...parseOrigins(process.env.CLIENT_URL),
+    ...parseOrigins(process.env.ADMIN_URL),
+
+    ...(isProduction
       ? []
-      : ["http://localhost:5173"]),
-  ...(process.env.ADMIN_URL
-    ? parseOrigins(process.env.ADMIN_URL)
-    : isProduction
-      ? []
-      : ["http://localhost:5174"]),
+      : [
+          "http://localhost:5173",
+          "http://localhost:5174",
+        ]),
+  ]),
 ];
 
-if (isProduction && (!process.env.CLIENT_URL || !process.env.ADMIN_URL)) {
+if (
+  isProduction &&
+  (!process.env.CLIENT_URL || !process.env.ADMIN_URL)
+) {
   throw new Error(
     "CLIENT_URL and ADMIN_URL must be configured in production."
   );
 }
 
+if (isProduction && allowedOrigins.length === 0) {
+  throw new Error("No valid frontend origins configured.");
+}
+
 // CORS configuration
 const corsOptions = {
   origin(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
+    const normalizedOrigin = normalizeOrigin(origin);
+
+    const isAllowed =
+      !origin || allowedOrigins.includes(normalizedOrigin);
+
+    console.log("Incoming Origin:", origin || "No origin");
+    console.log("Normalized Origin:", normalizedOrigin);
+    console.log("Origin Allowed:", isAllowed);
+
+    if (isAllowed) {
       return callback(null, true);
     }
 
+    console.warn("CORS rejected origin:", origin);
+
     return callback(new Error("Origin not allowed by CORS."));
   },
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"],
+
+  methods: [
+    "GET",
+    "POST",
+    "PUT",
+    "PATCH",
+    "DELETE",
+    "OPTIONS",
+  ],
+
+  allowedHeaders: [
+    "Content-Type",
+    "Authorization",
+  ],
+
   credentials: false,
+  optionsSuccessStatus: 204,
 };
 
+// Register CORS before all API routes and rate limiting.
 app.use(cors(corsOptions));
 
-// Socket.IO configuration
+// Explicit preflight handling
+app.options(/.*/, cors(corsOptions));
+
+// Socket.IO
 const io = new Server(httpServer, {
   cors: {
     origin: allowedOrigins,
@@ -78,7 +144,7 @@ const io = new Server(httpServer, {
 app.set("io", io);
 
 io.on("connection", (socket) => {
-  console.log("Client connected for live updates:", socket.id);
+  console.log("Client connected:", socket.id);
 
   socket.on("disconnect", () => {
     console.log("Client disconnected:", socket.id);
@@ -121,10 +187,10 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// Apply general rate limiting to API requests
+// API rate limiting
 app.use("/api", apiLimiter);
 
-// Apply stricter limits to admin authentication endpoints
+// Authentication rate limiting
 app.use("/api/admin/login", authLimiter);
 app.use("/api/admin/forgot-password", authLimiter);
 app.use("/api/admin/reset-password", authLimiter);
@@ -133,8 +199,6 @@ app.use("/api/admin/reset-password", authLimiter);
 app.use("/api/services", serviceRoutes);
 app.use("/api/testimonials", testimonialRoutes);
 app.use("/api/admin", adminRoutes);
-
-// Contact information only — no contact form or message submission.
 app.use("/api/contact", contactRoutes);
 
 // Unknown API endpoint
@@ -182,7 +246,7 @@ app.use((error, req, res, next) => {
     });
   }
 
-  console.error("API error:", error?.message || "Unknown error");
+  console.error("API error:", error?.message || error);
 
   return res.status(500).json({
     success: false,
@@ -193,15 +257,15 @@ app.use((error, req, res, next) => {
 // Start server
 async function startServer() {
   if (!process.env.MONGODB_URI) {
-    throw new Error("MONGODB_URI is missing from server/.env");
+    throw new Error("MONGODB_URI is missing.");
   }
 
   if (!process.env.CLIENT_URL) {
-    throw new Error("CLIENT_URL is missing from server/.env");
+    throw new Error("CLIENT_URL is missing.");
   }
 
   if (isProduction && !process.env.ADMIN_URL) {
-    throw new Error("ADMIN_URL is missing from production configuration.");
+    throw new Error("ADMIN_URL is missing.");
   }
 
   const port = Number(process.env.PORT || 5000);
@@ -221,10 +285,12 @@ async function startServer() {
     });
   });
 
-  console.log(`Server running on port ${port}`);
+  console.log("--------------------------------");
+  console.log("Automotive Garage API started");
   console.log("Environment:", process.env.NODE_ENV || "development");
+  console.log("Port:", port);
   console.log("Allowed frontend origins:", allowedOrigins);
-  console.log("API rate limiting enabled.");
+  console.log("--------------------------------");
 }
 
 startServer().catch((error) => {
