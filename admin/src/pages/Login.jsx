@@ -1,11 +1,15 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 
-const API_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000"
-).replace(/\/+$/, "");
+const rawApiUrl = (
+  import.meta.env.VITE_API_URL || "https://automotive-api-ukza.onrender.com/api"
+)
+  .trim()
+  .replace(/^https?:\/(?!\/)/i, (match) => `${match}/`)
+  .replace(/\/+$/, "");
+
+const API_URL = /\/api$/i.test(rawApiUrl) ? rawApiUrl : `${rawApiUrl}/api`;
 
 export default function Login() {
   const navigate = useNavigate();
@@ -25,13 +29,14 @@ export default function Login() {
     setLoading(true);
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 10000);
+    const timeoutId = setTimeout(() => controller.abort(), 30000);
 
     try {
-      const response = await fetch(`${API_URL}/api/admin/login`, {
+      const response = await fetch(`${API_URL}/admin/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Accept: "application/json",
         },
         body: JSON.stringify({
           username: loginId.trim(),
@@ -40,7 +45,7 @@ export default function Login() {
         signal: controller.signal,
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
         setMessage(data.message || `Login failed (${response.status}).`);
@@ -64,10 +69,10 @@ export default function Login() {
       console.error("Admin login error:", error);
 
       if (error.name === "AbortError") {
-        setMessage("Login timed out. Check your backend server.");
+        setMessage("Login timed out. Render may be waking up—please try again.");
       } else {
         setMessage(
-          "Could not complete login. Check the backend terminal and try again."
+          "Could not complete login. Check your connection and try again."
         );
       }
     } finally {
