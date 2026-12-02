@@ -1,14 +1,21 @@
-
 import { useEffect, useState } from "react";
 import AdminLayout from "../components/AdminLayout";
 
-const API_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000"
-).replace(/\/+$/, "");
+const rawApiUrl = (
+  import.meta.env.VITE_API_URL || "https://automotive-api-ukza.onrender.com/api"
+)
+  .trim()
+  .replace(/^https?:\/(?!\/)/i, (match) => `${match}/`)
+  .replace(/\/+$/, "");
+
+const API_URL = /\/api$/i.test(rawApiUrl) ? rawApiUrl : `${rawApiUrl}/api`;
 
 const CLIENT_URL = (
-  import.meta.env.VITE_CLIENT_URL || "http://localhost:5173"
-).replace(/\/+$/, "");
+  import.meta.env.VITE_CLIENT_URL || "https://www.automotive-car.com"
+)
+  .trim()
+  .replace(/^https?:\/(?!\/)/i, (match) => `${match}/`)
+  .replace(/\/+$/, "");
 
 export default function Dashboard() {
   const [admin, setAdmin] = useState(null);
@@ -27,14 +34,15 @@ export default function Dashboard() {
       }
 
       try {
-        const response = await fetch(`${API_URL}/api/admin/me`, {
+        const response = await fetch(`${API_URL}/admin/me`, {
           method: "GET",
           headers: {
             Authorization: `Bearer ${token}`,
+            Accept: "application/json",
           },
         });
 
-        const data = await response.json();
+        const data = await response.json().catch(() => ({}));
 
         if (!response.ok || !data.success) {
           localStorage.removeItem("adminToken");

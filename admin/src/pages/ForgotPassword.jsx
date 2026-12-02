@@ -1,11 +1,14 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 
-const API_URL = (import.meta.env.VITE_API_URL || "")
+const API_URL = (
+  import.meta.env.VITE_API_URL || "https://automotive-api-ukza.onrender.com"
+)
+  .trim()
+  .replace(/^https?:\/(?!\/)/i, (match) => `${match}/`)
   .replace(/\/+$/, "")
-  .replace(/\/api$/, "");
+  .replace(/\/api$/i, "");
 
 export default function ForgotPassword() {
   const navigate = useNavigate();
@@ -68,6 +71,7 @@ export default function ForgotPassword() {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            Accept: "application/json",
           },
           body: JSON.stringify({
             email: form.email.trim().toLowerCase(),
